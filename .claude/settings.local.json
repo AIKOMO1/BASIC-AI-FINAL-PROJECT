@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:3001/clients -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3001/emails -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3001/follow-ups -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3001/payments -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3001/settings -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s http://localhost:3001/api/emails/templates)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:3001/api/clients -H \"Content-Type: application/json\" -d '{\"name\":\"John Smith\",\"email\":\"john@example.com\",\"phone\":\"082 555 0001\",\"policyNumber\":\"POL-001\",\"tags\":\"VIP,New\"}')",
+      "Bash(curl -s http://localhost:3001/api/dashboard)"
+    ]
+  }
+}

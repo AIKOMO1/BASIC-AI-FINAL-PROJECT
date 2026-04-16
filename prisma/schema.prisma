@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  phone        String?
+  address      String?
+  policyNumber String?
+  notes        String?
+  tags         String   @default("") // comma-separated
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  scheduledEmails ScheduledEmail[]
+  followUps       FollowUp[]
+  payments        Payment[]
+}
+
+model EmailTemplate {
+  id        String   @id @default(cuid())
+  name      String
+  subject   String
+  body      String
+  /// GENERAL | FOLLOW_UP | PAYMENT_REMINDER | WELCOME
+  type      String   @default("GENERAL")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  scheduledEmails ScheduledEmail[]
+}
+
+model ScheduledEmail {
+  id          String    @id @default(cuid())
+  clientId    String
+  templateId  String?
+  subject     String
+  body        String
+  scheduledAt DateTime
+  sentAt      DateTime?
+  /// PENDING | SENT | FAILED | CANCELLED
+  status      String    @default("PENDING")
+  createdAt   DateTime  @default(now())
+
+  client   Client         @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  template EmailTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+}
+
+model FollowUp {
+  id          String    @id @default(cuid())
+  clientId    String
+  title       String
+  notes       String?
+  scheduledAt DateTime
+  completedAt DateTime?
+  /// PENDING | COMPLETED | OVERDUE
+  status      String    @default("PENDING")
+  sendEmail   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id          String    @id @default(cuid())
+  clientId    String
+  amount      Float
+  dueDate     DateTime
+  paidDate    DateTime?
+  /// PENDING | PAID | OVERDUE
+  status      String    @default("PENDING")
+  description String?
+  reminded7d      Boolean @default(false)
+  reminded1d      Boolean @default(false)
+  remindedOverdue Boolean @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+}
