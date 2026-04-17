@@ -102,7 +102,7 @@ function EmailsContent() {
 
       {/* Filter */}
       <div className="mb-5">
-        <Select value={status} onValueChange={(v) => setStatus(v)}>
+        <Select value={status} onValueChange={(v) => setStatus(v ?? "ALL")}>
           <SelectTrigger className="w-40">
             <SelectValue />
           </SelectTrigger>

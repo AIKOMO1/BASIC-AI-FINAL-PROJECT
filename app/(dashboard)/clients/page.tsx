@@ -94,10 +94,8 @@ export default function ClientsPage() {
         <div className="flex gap-2">
           <label className="cursor-pointer">
             <input type="file" accept=".csv" className="hidden" onChange={handleCSVImport} />
-            <Button variant="outline" asChild>
-              <span>
-                <Upload size={16} className="mr-2" /> Import CSV
-              </span>
+            <Button variant="outline">
+              <Upload size={16} className="mr-2" /> Import CSV
             </Button>
           </label>
           <Link href="/clients/new">

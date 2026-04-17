@@ -141,7 +141,7 @@ function FollowUpsContent() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label>Client *</Label>
-                  <Select value={form.clientId} onValueChange={(v) => setForm((f) => ({ ...f, clientId: v }))}>
+                  <Select value={form.clientId} onValueChange={(v) => setForm((f) => ({ ...f, clientId: v ?? "" }))}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select client…" />
                     </SelectTrigger>
@@ -193,7 +193,7 @@ function FollowUpsContent() {
 
       {/* Filter */}
       <div className="mb-5">
-        <Select value={statusFilter} onValueChange={setStatusFilter}>
+        <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v ?? "ALL")}>
           <SelectTrigger className="w-36">
             <SelectValue />
           </SelectTrigger>

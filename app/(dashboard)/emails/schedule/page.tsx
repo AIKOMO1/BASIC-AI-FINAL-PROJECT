@@ -56,16 +56,16 @@ function ScheduleEmailContent() {
     );
   }, []);
 
-  const handleClientChange = (id: string) => {
+  const handleClientChange = (id: string | null) => {
     const client = clients.find((c) => c.id === id) ?? null;
     setSelectedClient(client);
-    setForm((f) => ({ ...f, clientId: id }));
+    setForm((f) => ({ ...f, clientId: id ?? "" }));
   };
 
-  const handleTemplateChange = (id: string) => {
+  const handleTemplateChange = (id: string | null) => {
     const tmpl = templates.find((t) => t.id === id);
     if (tmpl) {
-      setForm((f) => ({ ...f, templateId: id, subject: tmpl.subject, body: tmpl.body }));
+      setForm((f) => ({ ...f, templateId: id ?? "", subject: tmpl.subject, body: tmpl.body }));
     } else {
       setForm((f) => ({ ...f, templateId: "", subject: "", body: "" }));
     }
