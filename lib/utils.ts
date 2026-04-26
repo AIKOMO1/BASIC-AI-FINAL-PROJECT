@@ -28,9 +28,10 @@ export function isDueSoon(date: Date | string, days = 7) {
 }
 
 export function formatCurrency(amount: number) {
-  return new Intl.NumberFormat("en-ZA", {
+  return new Intl.NumberFormat("en-UG", {
     style: "currency",
-    currency: "ZAR",
+    currency: "UGX",
+    maximumFractionDigits: 0,
   }).format(amount);
 }
 

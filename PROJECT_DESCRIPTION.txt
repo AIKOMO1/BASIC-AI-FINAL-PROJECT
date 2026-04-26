@@ -1,0 +1,191 @@
+================================================================================
+  CUSTOMER RELATIONS CRM — WHAT THIS SOFTWARE DOES
+  Generated: 2026-04-26
+================================================================================
+
+WHAT IS THIS?
+-------------
+This is a Customer Relations Management (CRM) system — a web-based tool built
+to help a business manage its clients, track payments, send emails, and follow
+up with people. Think of it like a digital office assistant that keeps records,
+sends reminders, and makes sure nothing falls through the cracks.
+
+It runs in a web browser and is accessible from any device.
+
+
+--------------------------------------------------------------------------------
+WHO IS IT FOR?
+--------------------------------------------------------------------------------
+
+This tool is designed for a business (likely an insurance company or broker)
+that needs to:
+
+  - Keep track of clients and their details
+  - Send emails to clients on a schedule
+  - Track whether clients have paid
+  - Set reminders to follow up with clients
+  - Get automatic alerts when payments are overdue or follow-ups are due
+
+
+--------------------------------------------------------------------------------
+WHAT CAN IT DO?
+--------------------------------------------------------------------------------
+
+1. CLIENT MANAGEMENT
+   -----------------
+   You can store all your client information in one place:
+     - Name, email address, phone number
+     - Physical address
+     - Policy number (for insurance clients)
+     - Tags (labels you can add, e.g. "VIP", "Active", "Pending")
+     - Notes about the client
+
+   You can search for any client by name, email, or policy number.
+   You can also import a list of clients all at once from a spreadsheet (CSV file)
+   instead of adding them one by one.
+
+
+2. EMAIL MANAGEMENT
+   ----------------
+   You can write and schedule emails to be sent to clients at a future date and time.
+   For example: "Send this email to John on Monday at 9am."
+
+   You can also create email TEMPLATES — ready-made email drafts that you reuse.
+   Templates support placeholders like:
+     - {{client_name}} — automatically fills in the client's name
+     - {{policy_number}} — fills in their policy number
+     - {{amount}} — fills in a payment amount
+     - {{due_date}} — fills in a due date
+
+   This means you write the email once, and the system personalises it for
+   each client automatically.
+
+   Template types available:
+     - General (for any purpose)
+     - Welcome (for new clients)
+     - Follow-Up (for checking in)
+     - Payment Reminder (for chasing payments)
+
+
+3. PAYMENT TRACKING
+   ----------------
+   You can record what each client owes, when it is due, and whether they
+   have paid.
+
+   The system automatically:
+     - Sends the client an email reminder 7 days before payment is due
+     - Sends another reminder 1 day before
+     - Sends an overdue notice if the payment date has passed
+     - Marks the payment as "Overdue" automatically
+
+   Payments are shown in Ugandan Shillings (UGX).
+
+   You can also manually mark a payment as "Paid" when the client settles.
+
+
+4. FOLLOW-UPS
+   ----------
+   You can schedule reminders to follow up with a client on a specific date.
+   For example: "Follow up with Sarah on 5th May."
+
+   You can add notes about what the follow-up is for.
+   You can also choose to have the system automatically send the client an
+   email on that follow-up date.
+
+   The system automatically marks follow-ups as "Overdue" if the date passes
+   and you have not completed them yet.
+
+   When you are done with a follow-up, you mark it as "Completed."
+
+
+5. NOTIFICATIONS (THE BELL ICON)
+   ------------------------------
+   There is a bell icon on every page. It shows you a live count of things
+   that need your attention, such as:
+     - Payments that are overdue
+     - Follow-ups that are overdue
+     - Follow-ups coming up in the next 7 days
+
+   Clicking the bell shows you the details and links you directly to the
+   relevant page. It refreshes automatically every minute.
+
+
+6. THE DASHBOARD (HOME PAGE)
+   -------------------------
+   The first page you see when you log in shows you a quick summary:
+     - How many clients you have in total
+     - How many emails were sent this month
+     - How many follow-ups are coming up in the next 7 days
+     - How many payments are overdue
+     - Your most recent sent emails
+     - A list of upcoming follow-ups and overdue payments
+
+
+7. AUTOMATIC EMAIL SENDING
+   -----------------------
+   Every hour, the system automatically checks if there are any:
+     - Scheduled emails that are due to be sent
+     - Payment reminders that need to go out (7-day, 1-day, overdue)
+     - Follow-up emails that are scheduled for today
+
+   If it finds any, it sends them automatically — you do not need to do
+   anything. This runs in the background 24/7.
+
+   You can also manually trigger this from the Settings page if you do not
+   want to wait for the next hour.
+
+
+8. SETTINGS
+   --------
+   The Settings page is where you connect the system to your Gmail account
+   so it can send emails on your behalf. You provide your Gmail address and
+   a special App Password (not your normal Gmail password — Google provides
+   this separately for security).
+
+   There is also a "Test Connection" button to make sure emails are working
+   before you rely on it.
+
+
+9. SEARCH
+   ------
+   There is a global search that lets you quickly find any client or email
+   by typing a name, email address, policy number, or keywords.
+
+
+--------------------------------------------------------------------------------
+HOW THE PAGES ARE ORGANISED
+--------------------------------------------------------------------------------
+
+  Dashboard   — Overview and summary of everything
+  Clients     — Your full client list; add, search, import, view profiles
+  Emails      — View scheduled and sent emails; write and schedule new ones
+  Follow-Ups  — View and manage all follow-up tasks
+  Payments    — View and manage all payments and their statuses
+  Settings    — Connect Gmail, test email sending, run the scheduler manually
+
+
+--------------------------------------------------------------------------------
+WHAT HAPPENS AUTOMATICALLY (WITHOUT YOU DOING ANYTHING)
+--------------------------------------------------------------------------------
+
+  Every hour:
+    - Emails that are scheduled for that time get sent
+    - Payment reminder emails go out (7 days before, 1 day before, on overdue)
+    - Follow-up emails go out if you set them to auto-send
+
+  In real time:
+    - The notification bell updates every minute with new overdue items
+    - Payments and follow-ups are automatically marked "Overdue" when past due
+
+
+--------------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------------
+
+This system replaces manual tracking in spreadsheets or sticky notes.
+It keeps all your client information in one place, sends emails for you on a
+schedule, reminds clients about payments automatically, and alerts you when
+something needs your attention — so you can focus on running your business
+instead of chasing paperwork.
+
+================================================================================
